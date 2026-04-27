@@ -1,0 +1,278 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "hr_UxW5saytR0pji2hvfQ"
+uri = "file://attached_assets/stock_images/manali_hero.jpg"
+type = "image"
+title = "Manali Himachal Pradesh snow mountains pine forest valley India landscape wide"
+
+[[outputs]]
+id = "vauGakW3QESy79sMn7AV3"
+uri = "file://attached_assets/stock_images/munnar_hero.jpg"
+type = "image"
+title = "Munnar Kerala tea plantation rolling hills mist green India landscape wide"
+
+[[outputs]]
+id = "OWxEst9mNTfPbcF5fsq82"
+uri = "file://attached_assets/stock_images/goa_hero.jpg"
+type = "image"
+title = "Goa beach palm trees sunset Portuguese colonial architecture India landscape wide"
+
+[[outputs]]
+id = "rOzH9RxK4JLJXqgd9Ab_G"
+uri = "file://attached_assets/stock_images/udaipur_hero.jpg"
+type = "image"
+title = "Udaipur Rajasthan lake palace city white marble haveli India landscape wide"
+
+[[outputs]]
+id = "CLokbelZqGibIEK0dHC7E"
+uri = "file://attached_assets/stock_images/coorg_hero.jpg"
+type = "image"
+title = "Coorg Karnataka coffee plantation misty hills South India landscape wide"
+
+[[outputs]]
+id = "_A8H9NLSY5edFGleVYeng"
+uri = "file://attached_assets/stock_images/rishikesh_hero.jpg"
+type = "image"
+title = "Rishikesh Uttarakhand Ganges river yoga Himalayan foothills India landscape wide"
+
+[[outputs]]
+id = "Aih5fP7kb7JIB2XiqjuKx"
+uri = "file://attached_assets/stock_images/pondicherry_hero.jpg"
+type = "image"
+title = "Pondicherry French quarter colonial yellow walls South India landscape wide"
+
+[[outputs]]
+id = "8PJ7wxaScrpI1TqGFKYLI"
+uri = "file://attached_assets/stock_images/darjeeling_hero.jpg"
+type = "image"
+title = "Darjeeling West Bengal tea estate Kanchenjunga mountain India landscape wide"
+
+[[outputs]]
+id = "eTFa9RKxE5MTHthLfNET_"
+uri = "file://attached_assets/stock_images/manali_1.jpg"
+type = "image"
+title = "Manali Himachal Pradesh snow mountains pine forest India"
+
+[[outputs]]
+id = "fq9V0F_YFP8NkG0Lz94SM"
+uri = "file://attached_assets/stock_images/manali_2.jpg"
+type = "image"
+title = "Manali Himachal Pradesh snow mountains pine forest India"
+
+[[outputs]]
+id = "mf4BPCDeHKFahoaZeRbvw"
+uri = "file://attached_assets/stock_images/manali-hero-0.jpg"
+type = "image"
+title = "Manali Himachal Pradesh snow mountains pine forest valley India landscape"
+
+[[outputs]]
+id = "A1KFgOO1V0kdVTLGw-UuE"
+uri = "file://attached_assets/stock_images/manali-prop-0.jpg"
+type = "image"
+title = "wooden cottage Himalayan pine forest interior cozy"
+
+[[outputs]]
+id = "67gsmxHwBJMinecNfc56Y"
+uri = "file://attached_assets/stock_images/manali-prop-1.jpg"
+type = "image"
+title = "alpine homestay snowy mountain view balcony"
+
+[[outputs]]
+id = "6AkX-5aO2QOD2VmPTReH2"
+uri = "file://attached_assets/stock_images/manali-prop-2.jpg"
+type = "image"
+title = "rustic mountain cabin fireplace wood beams"
+
+[[outputs]]
+id = "e2MHs3_E7koqV1-PtcbF5"
+uri = "file://attached_assets/stock_images/munnar-hero-0.jpg"
+type = "image"
+title = "Munnar Kerala tea plantation rolling green hills mist landscape"
+
+[[outputs]]
+id = "liqSj1sTXNg3aWUGM4qHA"
+uri = "file://attached_assets/stock_images/munnar-prop-0.jpg"
+type = "image"
+title = "Kerala bungalow tea estate veranda colonial"
+
+[[outputs]]
+id = "flZowWI3_qlprILA5Mn4r"
+uri = "file://attached_assets/stock_images/munnar-prop-1.jpg"
+type = "image"
+title = "plantation cottage misty hills garden chairs"
+
+[[outputs]]
+id = "4t3oMt5rxaCGDNAUoQH5_"
+uri = "file://attached_assets/stock_images/munnar-prop-2.jpg"
+type = "image"
+title = "boutique homestay green hills wooden interiors"
+
+[[outputs]]
+id = "ihxf9ypPNfIhD1KP-SD4I"
+uri = "file://attached_assets/stock_images/goa-hero-0.jpg"
+type = "image"
+title = "Goa beach palm trees sunset coastline aerial India"
+
+[[outputs]]
+id = "NLVOrGCRE8rZqIWnVQDoC"
+uri = "file://attached_assets/stock_images/goa-prop-0.jpg"
+type = "image"
+title = "Portuguese villa Goa whitewashed courtyard pool"
+
+[[outputs]]
+id = "sMSZpYSONytbHwLnS6bgx"
+uri = "file://attached_assets/stock_images/goa-prop-1.jpg"
+type = "image"
+title = "beachfront cottage palm trees hammock sea view"
+
+[[outputs]]
+id = "ghW4Z5BerQ6d0rgq57pP5"
+uri = "file://attached_assets/stock_images/goa-prop-2.jpg"
+type = "image"
+title = "boho beach house terrace sunset Goa"
+
+[[outputs]]
+id = "SzXYyQTCN9C-D2P2tf5ov"
+uri = "file://attached_assets/stock_images/udaipur-hero-0.jpg"
+type = "image"
+title = "Udaipur Rajasthan lake palace city white marble sunset"
+
+[[outputs]]
+id = "nF_znTjp2X8Cp1_8Gs0Qs"
+uri = "file://attached_assets/stock_images/udaipur-prop-0.jpg"
+type = "image"
+title = "Rajasthan haveli courtyard arches blue paint"
+
+[[outputs]]
+id = "TMkGCqyPp3TTCGjf288in"
+uri = "file://attached_assets/stock_images/udaipur-prop-1.jpg"
+type = "image"
+title = "boutique heritage hotel Udaipur lake view"
+
+[[outputs]]
+id = "wbYmGKDb3-GMwXL-plLvW"
+uri = "file://attached_assets/stock_images/udaipur-prop-2.jpg"
+type = "image"
+title = "carved sandstone room palace bed Rajasthan"
+
+[[outputs]]
+id = "nZsjJ2OigNTk0XYPiWy0n"
+uri = "file://attached_assets/stock_images/coorg-hero-0.jpg"
+type = "image"
+title = "Coorg Karnataka coffee plantation misty hills morning"
+
+[[outputs]]
+id = "OQNtd5tNwEnD4Olq5qk5i"
+uri = "file://attached_assets/stock_images/coorg-prop-0.jpg"
+type = "image"
+title = "coffee estate cottage wooden veranda forest"
+
+[[outputs]]
+id = "hOrU13Mnm2MfCVnWhjfpE"
+uri = "file://attached_assets/stock_images/coorg-prop-1.jpg"
+type = "image"
+title = "plantation bungalow Karnataka colonial fireplace"
+
+[[outputs]]
+id = "EkBUVZVXmc8IyfWGTQ-wW"
+uri = "file://attached_assets/stock_images/coorg-prop-2.jpg"
+type = "image"
+title = "stilt cottage forest Coorg green"
+
+[[outputs]]
+id = "EZegZKKYbiJzHBBANWUMq"
+uri = "file://attached_assets/stock_images/rishikesh-hero-0.jpg"
+type = "image"
+title = "Rishikesh Uttarakhand Ganges river valley Himalayan foothills bridge"
+
+[[outputs]]
+id = "1tKxMFULEYRUOx9c0zVcd"
+uri = "file://attached_assets/stock_images/rishikesh-prop-0.jpg"
+type = "image"
+title = "riverside cottage Ganges yoga deck Rishikesh"
+
+[[outputs]]
+id = "GPj0BA6gOkTu34EGaoWsf"
+uri = "file://attached_assets/stock_images/rishikesh-prop-1.jpg"
+type = "image"
+title = "stone retreat house Himalayan view garden"
+
+[[outputs]]
+id = "YxBCczTwVz3m_g7JW_sc8"
+uri = "file://attached_assets/stock_images/rishikesh-prop-2.jpg"
+type = "image"
+title = "minimalist ashram room wooden floor white walls"
+
+[[outputs]]
+id = "qPq5EdgETuPvAn82aeRdr"
+uri = "file://attached_assets/stock_images/pondicherry-hero-0.jpg"
+type = "image"
+title = "Pondicherry French quarter colonial yellow walls bougainvillea"
+
+[[outputs]]
+id = "ETHMM4-ZsK7xW9o6AjK3k"
+uri = "file://attached_assets/stock_images/pondicherry-prop-0.jpg"
+type = "image"
+title = "French villa Pondicherry pastel walls courtyard"
+
+[[outputs]]
+id = "B-VRSrJpn8GMeZ59MJKDP"
+uri = "file://attached_assets/stock_images/pondicherry-prop-1.jpg"
+type = "image"
+title = "boutique heritage hotel Pondicherry garden"
+
+[[outputs]]
+id = "uIPvfK2NyRcQMsPDSNpZO"
+uri = "file://attached_assets/stock_images/pondicherry-prop-2.jpg"
+type = "image"
+title = "colonial bungalow tiled roof veranda South India"
+
+[[outputs]]
+id = "S20Uz4X6itK72FLsiLWqZ"
+uri = "file://attached_assets/stock_images/darjeeling-hero-0.jpg"
+type = "image"
+title = "Darjeeling West Bengal tea estate Kanchenjunga mountain sunrise"
+
+[[outputs]]
+id = "1t6oFHQ8xXmnNGHeN96n_"
+uri = "file://attached_assets/stock_images/darjeeling-prop-0.jpg"
+type = "image"
+title = "British colonial cottage Darjeeling tea estate"
+
+[[outputs]]
+id = "OBoMZQkQi52E8JwfEOTNe"
+uri = "file://attached_assets/stock_images/darjeeling-prop-1.jpg"
+type = "image"
+title = "wooden chalet mountain view Darjeeling"
+
+[[outputs]]
+id = "kbeQaVymEMRK_aFRdEaDE"
+uri = "file://attached_assets/stock_images/darjeeling-prop-2.jpg"
+type = "image"
+title = "heritage homestay Darjeeling pine forest"
+
+[[outputs]]
+id = "rap7LA6ECzH7UuvP_XXKe"
+uri = "file://attached_assets/stock_images/hero.jpg"
+type = "image"
+title = "Indian tea plantation rolling green hills mist sunrise wide landscape"
+
+[[outputs]]
+id = "D0fBkTj6KDVRu4TetjBUQ"
+uri = "file://attached_assets/stock_images/about-1.jpg"
+type = "image"
+title = "Indian woman host welcoming guests homestay porch warm light"
+
+[[outputs]]
+id = "pdXDCXlrG3BPEOxGTYP5l"
+uri = "file://attached_assets/stock_images/about-2.jpg"
+type = "image"
+title = "rustic Indian homestead courtyard plants pottery sunlight peaceful"
+
+[[outputs]]
+id = "3fiEd9Pq_xyGC1uamj41s"
+uri = "file://attached_assets/stock_images/about-3.jpg"
+type = "image"
+title = "wooden veranda Indian Himalayan home morning chai cups view valley"

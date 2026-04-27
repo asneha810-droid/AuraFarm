@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AuraFarm"
+version = "1.0.0"
+id = "artifacts/aurafarm"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24075
+
+[services.development]
+run = "pnpm --filter @workspace/aurafarm run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/aurafarm", "run", "build" ]
+publicDir = "artifacts/aurafarm/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24075"
+BASE_PATH = "/"

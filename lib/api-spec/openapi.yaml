@@ -3,20 +3,24 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: AuraFarm homestay booking API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
-    description: Health operations
+  - name: destinations
+  - name: properties
+  - name: bookings
+  - name: contact
+  - name: me
+  - name: admin
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +28,595 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /destinations:
+    get:
+      operationId: listDestinations
+      tags: [destinations]
+      summary: List all India destinations
+      responses:
+        "200":
+          description: List of destinations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Destination"
+
+  /destinations/featured:
+    get:
+      operationId: listFeaturedDestinations
+      tags: [destinations]
+      summary: Featured destinations with property counts
+      responses:
+        "200":
+          description: Featured destinations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FeaturedDestination"
+
+  /properties:
+    get:
+      operationId: listProperties
+      tags: [properties]
+      summary: List properties, optionally filtered by destination
+      parameters:
+        - in: query
+          name: destinationSlug
+          schema:
+            type: string
+        - in: query
+          name: search
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Properties list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Property"
+
+  /properties/popular:
+    get:
+      operationId: listPopularProperties
+      tags: [properties]
+      summary: Most booked properties
+      responses:
+        "200":
+          description: Popular properties
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Property"
+
+  /properties/{id}:
+    get:
+      operationId: getProperty
+      tags: [properties]
+      summary: Get property details
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Property details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Property"
+        "404":
+          description: Not found
+
+  /properties/{id}/availability:
+    get:
+      operationId: checkAvailability
+      tags: [properties]
+      summary: Check property availability for date range
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - in: query
+          name: checkIn
+          required: true
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: checkOut
+          required: true
+          schema:
+            type: string
+            format: date
+      responses:
+        "200":
+          description: Availability info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Availability"
+
+  /me:
+    get:
+      operationId: getMe
+      tags: [me]
+      summary: Get the current authenticated user (with admin status)
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CurrentUser"
+        "401":
+          description: Unauthorized
+
+  /bookings:
+    post:
+      operationId: createBooking
+      tags: [bookings]
+      summary: Create a booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBookingBody"
+      responses:
+        "201":
+          description: Booking created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+        "400":
+          description: Invalid input or unavailable
+        "401":
+          description: Unauthorized
+
+  /bookings/me:
+    get:
+      operationId: listMyBookings
+      tags: [bookings]
+      summary: List the current user's bookings
+      responses:
+        "200":
+          description: My bookings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BookingWithProperty"
+        "401":
+          description: Unauthorized
+
+  /bookings/{id}:
+    get:
+      operationId: getBooking
+      tags: [bookings]
+      summary: Get a booking by id (current user only)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Booking
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BookingWithProperty"
+        "404":
+          description: Not found
+        "401":
+          description: Unauthorized
+
+  /bookings/{id}/cancel:
+    post:
+      operationId: cancelBooking
+      tags: [bookings]
+      summary: Cancel a booking
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Cancelled booking
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+        "404":
+          description: Not found
+        "401":
+          description: Unauthorized
+
+  /contact:
+    post:
+      operationId: sendContactMessage
+      tags: [contact]
+      summary: Send a contact / support message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateContactMessageBody"
+      responses:
+        "201":
+          description: Message sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactMessage"
+
+  /admin/stats:
+    get:
+      operationId: getAdminStats
+      tags: [admin]
+      summary: Admin dashboard stats
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminStats"
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+
+  /admin/properties:
+    get:
+      operationId: listAdminProperties
+      tags: [admin]
+      summary: List all properties (admin)
+      responses:
+        "200":
+          description: Properties
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Property"
+    post:
+      operationId: createProperty
+      tags: [admin]
+      summary: Create a property
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePropertyBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Property"
+
+  /admin/properties/{id}:
+    patch:
+      operationId: updateProperty
+      tags: [admin]
+      summary: Update a property
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePropertyBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Property"
+    delete:
+      operationId: deleteProperty
+      tags: [admin]
+      summary: Delete a property
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /admin/bookings:
+    get:
+      operationId: listAdminBookings
+      tags: [admin]
+      summary: List all bookings (admin)
+      responses:
+        "200":
+          description: Bookings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BookingWithProperty"
+
+  /admin/bookings/{id}/status:
+    patch:
+      operationId: updateBookingStatus
+      tags: [admin]
+      summary: Update booking status (admin)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateBookingStatusBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+
+  /admin/contact-messages:
+    get:
+      operationId: listContactMessages
+      tags: [admin]
+      summary: List all contact messages (admin)
+      responses:
+        "200":
+          description: Messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ContactMessage"
+
 components:
   schemas:
     HealthStatus:
       type: object
       properties:
-        status:
-          type: string
-      required:
-        - status
+        status: { type: string }
+      required: [status]
 
+    Destination:
+      type: object
+      properties:
+        slug: { type: string }
+        name: { type: string }
+        region: { type: string }
+        description: { type: string }
+        latitude: { type: number }
+        longitude: { type: number }
+        heroImage: { type: string }
+      required: [slug, name, region, description, latitude, longitude, heroImage]
+
+    FeaturedDestination:
+      type: object
+      properties:
+        slug: { type: string }
+        name: { type: string }
+        region: { type: string }
+        description: { type: string }
+        latitude: { type: number }
+        longitude: { type: number }
+        heroImage: { type: string }
+        propertyCount: { type: integer }
+        startingPrice: { type: integer, nullable: true }
+      required: [slug, name, region, description, latitude, longitude, heroImage, propertyCount]
+
+    Property:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        location: { type: string }
+        destinationSlug: { type: string }
+        pricePerNight: { type: integer }
+        rating: { type: number }
+        reviewCount: { type: integer }
+        description: { type: string }
+        amenities:
+          type: array
+          items: { type: string }
+        images:
+          type: array
+          items: { type: string }
+        bedrooms: { type: integer }
+        bathrooms: { type: integer }
+        maxGuests: { type: integer }
+        host: { type: string }
+        createdAt: { type: string, format: date-time }
+      required: [id, name, location, destinationSlug, pricePerNight, rating, reviewCount, description, amenities, images, bedrooms, bathrooms, maxGuests, host, createdAt]
+
+    Availability:
+      type: object
+      properties:
+        available: { type: boolean }
+        nights: { type: integer }
+        totalPrice: { type: integer }
+        conflictingBookings: { type: integer }
+      required: [available, nights, totalPrice, conflictingBookings]
+
+    CurrentUser:
+      type: object
+      properties:
+        userId: { type: string }
+        email: { type: string, nullable: true }
+        firstName: { type: string, nullable: true }
+        lastName: { type: string, nullable: true }
+        imageUrl: { type: string, nullable: true }
+        isAdmin: { type: boolean }
+      required: [userId, isAdmin]
+
+    Booking:
+      type: object
+      properties:
+        id: { type: integer }
+        propertyId: { type: integer }
+        userId: { type: string }
+        guestName: { type: string }
+        guestEmail: { type: string }
+        guestPhone: { type: string }
+        guests: { type: integer }
+        checkIn: { type: string, format: date }
+        checkOut: { type: string, format: date }
+        nights: { type: integer }
+        totalPrice: { type: integer }
+        notes: { type: string, nullable: true }
+        status: { type: string, enum: [confirmed, cancelled, completed] }
+        createdAt: { type: string, format: date-time }
+      required: [id, propertyId, userId, guestName, guestEmail, guestPhone, guests, checkIn, checkOut, nights, totalPrice, status, createdAt]
+
+    BookingWithProperty:
+      allOf:
+        - $ref: "#/components/schemas/Booking"
+        - type: object
+          properties:
+            property:
+              $ref: "#/components/schemas/Property"
+          required: [property]
+
+    CreateBookingBody:
+      type: object
+      properties:
+        propertyId: { type: integer }
+        guestName: { type: string, minLength: 1 }
+        guestEmail: { type: string, format: email }
+        guestPhone: { type: string, minLength: 5 }
+        guests: { type: integer, minimum: 1 }
+        checkIn: { type: string, format: date }
+        checkOut: { type: string, format: date }
+        notes: { type: string, nullable: true }
+      required: [propertyId, guestName, guestEmail, guestPhone, guests, checkIn, checkOut]
+
+    ContactMessage:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string }
+        subject: { type: string }
+        message: { type: string }
+        userId: { type: string, nullable: true }
+        createdAt: { type: string, format: date-time }
+      required: [id, name, email, subject, message, createdAt]
+
+    CreateContactMessageBody:
+      type: object
+      properties:
+        name: { type: string, minLength: 1 }
+        email: { type: string, format: email }
+        subject: { type: string, minLength: 1 }
+        message: { type: string, minLength: 1 }
+      required: [name, email, subject, message]
+
+    CreatePropertyBody:
+      type: object
+      properties:
+        name: { type: string, minLength: 1 }
+        location: { type: string, minLength: 1 }
+        destinationSlug: { type: string, minLength: 1 }
+        pricePerNight: { type: integer, minimum: 0 }
+        description: { type: string, minLength: 1 }
+        amenities:
+          type: array
+          items: { type: string }
+        images:
+          type: array
+          items: { type: string }
+        bedrooms: { type: integer, minimum: 0 }
+        bathrooms: { type: integer, minimum: 0 }
+        maxGuests: { type: integer, minimum: 1 }
+        host: { type: string, minLength: 1 }
+      required: [name, location, destinationSlug, pricePerNight, description, amenities, images, bedrooms, bathrooms, maxGuests, host]
+
+    UpdatePropertyBody:
+      type: object
+      properties:
+        name: { type: string }
+        location: { type: string }
+        destinationSlug: { type: string }
+        pricePerNight: { type: integer }
+        description: { type: string }
+        amenities:
+          type: array
+          items: { type: string }
+        images:
+          type: array
+          items: { type: string }
+        bedrooms: { type: integer }
+        bathrooms: { type: integer }
+        maxGuests: { type: integer }
+        host: { type: string }
+
+    UpdateBookingStatusBody:
+      type: object
+      properties:
+        status: { type: string, enum: [confirmed, cancelled, completed] }
+      required: [status]
+
+    AdminStats:
+      type: object
+      properties:
+        totalProperties: { type: integer }
+        totalBookings: { type: integer }
+        activeBookings: { type: integer }
+        cancelledBookings: { type: integer }
+        totalRevenue: { type: integer }
+        unreadMessages: { type: integer }
+        upcomingCheckIns:
+          type: array
+          items:
+            $ref: "#/components/schemas/BookingWithProperty"
+        bookingsByDestination:
+          type: array
+          items:
+            type: object
+            properties:
+              destinationSlug: { type: string }
+              destinationName: { type: string }
+              count: { type: integer }
+            required: [destinationSlug, destinationName, count]
+      required: [totalProperties, totalBookings, activeBookings, cancelledBookings, totalRevenue, unreadMessages, upcomingCheckIns, bookingsByDestination]
